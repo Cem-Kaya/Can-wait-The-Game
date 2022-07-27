@@ -41,6 +41,9 @@ public class Room_controller : MonoBehaviour
 	void Start()
     {
         load_room("Start_room", 0, 0);
+        current_room.x = 0;
+        current_room.y = 0;
+        current_room.name = "Start";
         //load_room("Default_room", 1,0);
         //load_room("Default_room", -1, 0);
         //load_room("Default_room", 0, 1);
@@ -76,9 +79,10 @@ public class Room_controller : MonoBehaviour
     public void load_room(string name, int in_x, int in_y)
     {
         //check to make sure room exists before we load a room so we dont load rooms that overlap
-        Debug.Log("Load Room func: " + in_x + in_y);
+        //Debug.Log("Load Room func: " + in_x + in_y);
         if(does_room_exist(in_x, in_y))
         {
+            //Debug.Log("Load Room func: " + in_x + in_y);
             return;
         }
 
@@ -124,16 +128,47 @@ public class Room_controller : MonoBehaviour
         loaded_rooms.Add(room);
     }
 
-
+    bool initial = true;
     public bool does_room_exist(int in_x, int in_y)
     {
-        Debug.Log("Given Input: " + in_x + " " + in_x);
-        Room icurrent_room = loaded_rooms.Find(item => item.x == in_x && item.y == in_y);
-        if (icurrent_room != null)
+        if (initial)
         {
-            Debug.Log("Current Room: " + (int)icurrent_room.x + " " + (int)icurrent_room.y);
+            initial = false;
+            for (int i = 0; i < loaded_rooms.Count; i++)
+            {
+                Debug.Log("Room x and y: " + loaded_rooms[i].x + loaded_rooms[i].y);
+                if (loaded_rooms[i].x == in_x && loaded_rooms[i].y == in_y)
+                {
+
+                    return true;
+                }
+            }
+            Debug.Log("##############################################");
+            //Debug.Log("Given Input: " + in_x + " " + in_y);
+
+            return false;
         }
-        return loaded_rooms.Find(item => item.x == in_x && item.y == in_y ) != null;
+        else
+        {
+            
+            if (in_x == 0 && in_y == 0)
+            {
+                return true;
+            }
+            for (int i = 0; i < loaded_rooms.Count; i++)
+            {
+                Debug.Log("Room x and y: " + loaded_rooms[i].x + loaded_rooms[i].y);
+                if (loaded_rooms[i].x == in_x && loaded_rooms[i].y == in_y)
+                {
+
+                    return true;
+                }
+            }
+            Debug.Log("##############################################");
+            //Debug.Log("Given Input: " + in_x + " " + in_y);
+
+            return false;
+        }
     }
 
     
