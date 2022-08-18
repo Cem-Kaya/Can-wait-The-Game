@@ -10,6 +10,7 @@ public class PauseMenuController : MonoBehaviour
     private InputAction menu;
 
     [SerializeField] private GameObject pause_ui;
+    
     [SerializeField] private bool is_paused;
 
     private void Awake()
